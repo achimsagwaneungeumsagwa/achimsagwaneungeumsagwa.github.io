@@ -1227,9 +1227,9 @@ button:focus-visible {
     margin-left: auto;
   }
 
-  .best-stat {
-    /* display: none; */
-  }
+  /* .best-stat {
+    display: none;
+  } */
 }
 
 @media (max-width: 768px) {
@@ -1866,9 +1866,9 @@ body {
     padding: 8px 0 0;
   }
 
-  .best-stat {
-    /* display: none; */
-  }
+  /* .best-stat {
+    display: none;
+  } */
 }
 
 @media (max-width: 768px) {
