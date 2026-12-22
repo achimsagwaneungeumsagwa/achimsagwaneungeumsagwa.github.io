@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>★｜完了画面</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/hamburgers.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Zen+Old+Mincho&display=swap"
+        rel="stylesheet">
+    <!-- <link rel="icon" href="favicon.png"> -->
+    <link rel="shortcut icon" href="favicon.png">
+    <link rel="apple-touch-icon" href="touch_icon.png" sizes="192x192">
+</head>
+
+<body>
+    <header>
+        <h1><a href="index.html">Felica<span>Donut&Salad</span></a></h1>
+        <nav class="pc_nav">
+            <ul>
+                <li><a href="index.html#news">NEWS</a></li>
+                <li><a href="index.html#about">ABOUT</a></li>
+                <li><a href="index.html#item">ITEM</a></li>
+                <li><a href="index.html#access">ACCESS</a></li>
+                <li><a href="#"><img src="img/facebook.svg" alt=""></a></li>
+                <li><a href="#"><img src="img/instagram.svg" alt=""></a></li>
+            </ul>
+        </nav>
+
+        <button class="hamburger hamburger--collapse" id="ham-btn">
+            <!-- 適用したいタイプのクラス名をサイトからコピペ（今回はcollapse） -->
+            <!-- 「is-active」記述でボタン切り替え時の表示を確認 -->
+            <span class="hamburger-box">
+                <span class="hamburger-inner"></span>
+            </span>
+        </button>
+    </header>
+
+    <nav id="sp_nav">
+        <ul>
+            <li><a href="index.html#news">NEWS</a></li>
+            <li><a href="index.html#about">ABOUT</a></li>
+            <li><a href="index.html#item">ITEM</a></li>
+            <li><a href="index.html#access">ACCESS</a></li>
+            <li><a href="#"><img src="img/facebook.svg" alt=""></a></li>
+            <li><a href="#"><img src="img/instagram.svg" alt=""></a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="page_section" id="thanks">
+            <h2 data-ja="完了">THANKS</h2>
+            <p class="thanks_text">
+                お問い合わせありがとうございました。<br>
+                ご登録いただいたメールアドレスにご回答メールをお送りいたしますので<br>
+                今しばらくお待ちくださいませ。
+            </p>
+            <a href="index.html" class="button-36">トップページに戻る</a>
+        </section>
+    </main>
+
+    <ul class="shop_list">
+        <li><a href="#">Alexander</a></li>
+        <li><a href="#">Amber Hour</a></li>
+        <li><a href="#">アウクセシア</a></li>
+        <li><a href="#">Canvas&Cork</a></li>
+        <li><a href="#">Grain&Green</a></li>
+        <li><a href="#">Boulangerie Patisserie</a></li>
+    </ul>
+
+    <footer>
+        <p class="footer_logo">Felica Donut&Salad</p>
+        <p class="copyright">&copy; <span id="thisYear"></span></p>
+    </footer>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        $(function () {
+
+            // 西暦データを取得
+            const today = new Date().getFullYear();
+            // const today = 2027
+            console.log(today);
+            if (today >= 2027) {/* 2027年以降の表示の指定 */
+                $('#thisYear').text('2026 - ' + today);
+            } else {/* 今年中の表示の指定 */
+                $('#thisYear').text(today);
+            };
+            // footerに適用
+
+            // hamburgerボタン
+            $('#ham-btn').on('click', function () {
+                $(this).toggleClass('is-active');
+                $('#sp_nav').fadeToggle(200);
+                // $('#sp_nav').slideToggle();
+                // ここでslideを適用するなら225行目は[slideOut]で指定する
+            });
+
+            // sp_navの<a>をクリックしたとき
+            $('#sp_nav a').on('click', function () {
+                $('#ham-btn').removeClass('is-active');
+                $('#sp_nav').fadeOut(200);
+            });
+        });
+    </script>
+</body>
+
+</html>

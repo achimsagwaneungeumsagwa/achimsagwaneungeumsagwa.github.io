@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>★｜JavaScriptを使ったサイト制作</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/jquery.bxslider.css">
+    <link rel="stylesheet" href="css/aos.css">
+    <link rel="stylesheet" href="css/lightbox.css">
+    <link rel="stylesheet" href="css/hamburgers.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Zen+Old+Mincho&display=swap"
+        rel="stylesheet">
+    <!-- <link rel="icon" href="favicon.png"> -->
+    <link rel="shortcut icon" href="favicon.png">
+    <link rel="apple-touch-icon" href="touch_icon.png" sizes="192x192">
+</head>
+
+<body>
+    <header>
+        <h1><a href="#">Felica<span>Donut&Salad</span></a></h1>
+        <nav class="pc_nav">
+            <ul>
+                <li><a href="#news">NEWS</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#item">ITEM</a></li>
+                <li><a href="#access">ACCESS</a></li>
+                <li><a href="#"><img src="img/facebook.svg" alt=""></a></li>
+                <li><a href="#"><img src="img/instagram.svg" alt=""></a></li>
+            </ul>
+        </nav>
+
+        <button class="hamburger hamburger--collapse" id="ham-btn">
+            <!-- 適用したいタイプのクラス名をサイトからコピペ（今回はcollapse） -->
+            <!-- 「is-active」記述でボタン切り替え時の表示を確認 -->
+            <span class="hamburger-box">
+                <span class="hamburger-inner"></span>
+            </span>
+        </button>
+    </header>
+
+    <nav id="sp_nav">
+        <ul>
+            <li><a href="#news">NEWS</a></li>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#item">ITEM</a></li>
+            <li><a href="#access">ACCESS</a></li>
+            <li><a href="#"><img src="img/facebook.svg" alt=""></a></li>
+            <li><a href="#"><img src="img/instagram.svg" alt=""></a></li>
+        </ul>
+    </nav>
+
+
+    <div class="main_visual">
+        <ul class="bxslider">
+            <li><img src="img/main1.webp" alt=""></li>
+            <li><img src="img/main2.webp" alt=""></li>
+            <li><img src="img/main3.webp" alt=""></li>
+            <li><img src="img/main4.webp" alt=""></li>
+        </ul>
+    </div>
+
+    <main>
+        <section class="page_section" id="news">
+            <h2 data-ja="お知らせ">NEWS</h2>
+            <dl id="newsList"><!-- jQueryで取得するためにidをつける -->
+            </dl>
+        </section>
+
+        <section class="page_section" id="about">
+            <h2 data-ja="私たちについて">ABOUT</h2>
+            <div class="about_wrapper">
+                <h3 data-aos="fade-up">
+                    自然の恵みを味わう
+                    <span>おいしいご褒美</span>
+                </h3>
+                <p class="lead" data-aos="fade-up" data-aos-delay="200">
+                    厳選されたオーガニック素材で<br class="sp">作るフレッシュなサラダと、<br>職人の手仕事で焼き上げたドーナツ。<br>
+                    口にした瞬間、自然の甘みが広がります。<br>毎日の暮らしに、ちょっとした幸せを。
+                </p>
+            </div>
+
+        </section>
+
+        <div class="parallax">
+
+        </div>
+
+        <section class="page_section" id="item">
+            <h2 data-ja="商品情報">ITEM</h2>
+
+            <div class="item_wrapper">
+                <p>
+                    <a href="img/item1.webp" data-lightbox="item" data-title="Doughnut"><img src="img/item1.webp"
+                            alt=""></a>
+                </p>
+                <p>
+                    <a href="img/item2.webp" data-lightbox="item" data-title="Muffin"><img src="img/item2.webp"
+                            alt=""></a>
+                </p>
+                <p>
+                    <a href="img/item3.webp" data-lightbox="item" data-title="Salad"><img src="img/item3.webp"
+                            alt=""></a>
+                </p>
+            </div>
+
+        </section>
+
+
+        <section class="page_section" id="access">
+            <h2 data-ja="店舗情報">ACCESS</h2>
+            <div class="access_wrapper">
+                <div class="g_map">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d6477.430658452477!2d139.698479!3d35.733219!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188d68f6cfe057%3A0xddd17dcd7ecaf745!2z6LGK5bO25Yy656uL5Y2X5rGg6KKL5YWs5ZyS!5e0!3m2!1sja!2sjp!4v1794899361100!5m2!1sja!2sjp"
+                        style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    <!-- タグ内styleで指定されている幅と高さを削除してCSSで調整する -->
+                    <!-- src内「f13.1」が地図の縮尺の度合い、数字を小さくすれば地図が拡大される。小数点以下はそのまま残した方がベター -->
+                </div>
+
+                <div class="access_inner">
+                    <dl class="left">
+                        <dt>Access</dt>
+                        <dd>東京都豊島区南池袋1-1-1</dd>
+                        <dt>Tel</dt>
+                        <dd><a href="tel:03-1234-5678" class="tel">03-1234-5678</a></dd>
+                        <dt>Mail</dt>
+                        <dd><a href="mailto:example@email.com" class="mail">example@email.com</a></dd>
+                    </dl>
+                    <dl class="right">
+                        <dt>Open</dt>
+                        <dd>10:00 - 19:00</dd>
+                        <dt>定休日</dt>
+                        <dd>年末年始</dd>
+                        <dt>駐車場</dt>
+                        <dd>あり(2台)</dd>
+                    </dl>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <ul class="shop_list">
+        <li><a href="#">Alexander</a></li>
+        <li><a href="#">Amber Hour</a></li>
+        <li><a href="#">アウクセシア</a></li>
+        <li><a href="#">Canvas&Cork</a></li>
+        <li><a href="#">Grain&Green</a></li>
+        <li><a href="#">Boulangerie Patisserie</a></li>
+    </ul>
+
+    <!-- CTA (Call To Action) ボタン -->
+    <a href="input.html" class="cta">お問い合わせはこちら</a>
+
+    <footer>
+        <p class="footer_logo">Felica Donut&Salad</p>
+        <p class="copyright">&copy; <span id="thisYear"></span></p>
+    </footer>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="js/jquery.bxslider.js"></script>
+    <script src="js/aos.js"></script>
+    <script src="js/lightbox.js"></script>
+    <script>
+        $(function () {
+            // bxSliderの関数を呼び出す
+            $('.bxslider').bxSlider({
+                mode: 'fade',
+                controls: false,
+                pager: false,
+                auto: true,
+                pause: 6000,
+                speed: 3000,
+                touchEnabled: false,
+            });
+            // main_visualに適用
+
+
+            // ajaxで外部ファイルを呼び出す
+            $('#newsList').load('news.txt');
+            // newsセクションの<dl>に適用
+
+
+            // AOS関数を呼び出す
+            AOS.init();
+            // aboutセクション
+            // 適用させたい要素のタグに「data-aos="アニメーションを指定"」を記述する
+
+
+            //  Lightbox
+            lightbox.option({
+                // 'resizeDuration': 200,画像トリミングしたので今回は使わない
+                'wrapAround': true,
+                'imageFadeDuration': 400,
+                'fadeDuration': 300
+            });
+            // itemセクション
+            // 適用させたい要素のタグに「data-lightbox="グループ名"」を記述する
+
+
+            // 西暦データを取得
+            const today = new Date().getFullYear();
+            // const today = 2027
+            console.log(today);
+            if (today >= 2027) {/* 2027年以降の表示の指定 */
+                $('#thisYear').text('2026 - ' + today);
+            } else {/* 今年中の表示の指定 */
+                $('#thisYear').text(today);
+            };
+            // footerに適用
+
+            // hamburgerボタン
+            $('#ham-btn').on('click', function () {
+                $(this).toggleClass('is-active');
+                $('#sp_nav').fadeToggle(200);
+                // $('#sp_nav').slideToggle();
+                // ここでslideを適用するなら225行目は[slideOut]で指定する
+            });
+
+            // sp_navの<a>をクリックしたとき
+            $('#sp_nav a').on('click', function () {
+                $('#ham-btn').removeClass('is-active');
+                $('#sp_nav').fadeOut(200);
+            });
+        });
+    </script>
+</body>
+
+</html>

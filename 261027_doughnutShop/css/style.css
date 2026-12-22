@@ -1,0 +1,823 @@
+@charset "UTF-8";
+html {
+  box-sizing: border-box;
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+:after,
+:before {
+  background-repeat: no-repeat;
+  box-sizing: inherit;
+}
+
+:after,
+:before {
+  text-decoration: inherit;
+  vertical-align: inherit;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+audio:not([controls]) {
+  display: none;
+  height: 0;
+}
+
+hr {
+  overflow: visible;
+}
+
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+main,
+menu,
+nav,
+section,
+summary {
+  display: block;
+}
+
+summary {
+  display: list-item;
+}
+
+small {
+  font-size: 80%;
+}
+
+[hidden],
+template {
+  display: none;
+}
+
+abbr[title] {
+  border-bottom: 1px dotted;
+  text-decoration: none;
+}
+
+a {
+  background-color: transparent;
+  -webkit-text-decoration-skip: objects;
+}
+
+a:active,
+a:hover {
+  outline-width: 0;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: monospace, monospace;
+}
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+dfn {
+  font-style: italic;
+}
+
+mark {
+  background-color: #ff0;
+  color: #000;
+}
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+input {
+  border-radius: 0;
+}
+
+[role=button],
+[type=button],
+[type=reset],
+[type=submit],
+button {
+  cursor: pointer;
+}
+
+[disabled] {
+  cursor: default;
+}
+
+[type=number] {
+  width: auto;
+}
+
+[type=search][type=search]::-webkit-search-cancel-button,
+[type=search]::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+textarea {
+  overflow: auto;
+  resize: vertical;
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font: inherit;
+}
+
+optgroup {
+  font-weight: 700;
+}
+
+button {
+  overflow: visible;
+}
+
+[type=button]::-moz-focus-inner,
+[type=reset]::-moz-focus-inner,
+[type=submit]::-moz-focus-inner,
+button::-moz-focus-inner {
+  border-style: 0;
+  padding: 0;
+}
+
+[type=button]::-moz-focus-inner,
+[type=reset]::-moz-focus-inner,
+[type=submit]::-moz-focus-inner,
+button:-moz-focusring {
+  outline: 1px dotted;
+}
+
+[type=reset],
+[type=submit],
+button,
+html [type=button] button,
+select {
+  text-transform: none;
+}
+
+button,
+input,
+select,
+textarea {
+  background-color: transparent;
+  border-style: none;
+  color: inherit;
+}
+
+select::-ms-expand {
+  display: none;
+}
+
+select::-ms-value {
+  color: currentColor;
+}
+
+legend {
+  border: 0;
+  color: inherit;
+  display: table;
+  max-width: 100%;
+  white-space: normal;
+}
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button;
+  font: inherit;
+}
+
+[type=search] img {
+  border-style: none;
+  vertical-align: bottom;
+}
+
+progress {
+  vertical-align: baseline;
+}
+
+svg:not(:root) {
+  overflow: hidden;
+}
+
+audio,
+canvas,
+progress,
+video {
+  display: inline-block;
+}
+
+@media screen {
+  [hidden~=screen] {
+    display: inherit;
+  }
+  [hidden~=screen]:not(:active):not(:focus):not(:target) {
+    position: absolute !important;
+    clip: rect(0 0 0 0) !important;
+  }
+}
+[aria-busy=true] {
+  cursor: progress;
+}
+
+[aria-controls] {
+  cursor: pointer;
+}
+
+[aria-disabled] {
+  cursor: default;
+}
+
+::-moz-selection {
+  background-color: #b3d4fc;
+  color: #000;
+  text-shadow: none;
+}
+
+::selection {
+  background-color: #b3d4fc;
+  color: #000;
+  text-shadow: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  vertical-align: bottom;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background-color: #fff;
+  color: #333;
+}
+body a {
+  color: #333;
+  font-family: "Cactus Classical Serif", serif;
+}
+
+.page_section {
+  padding: 100px 20px;
+  /* 中身がない状態のとりあえずの設定、あとで消す */
+}
+.page_section h2 {
+  font-family: "Cactus Classical Serif", serif;
+  text-align: center;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  font-weight: bold;
+  margin-bottom: 50px;
+  letter-spacing: 0.08em;
+}
+.page_section h2::after {
+  display: block;
+  content: attr(data-ja);
+  /* <h2>タグに指定したdata属性をattr()で呼び出す */
+  font-family: "Zen Old Mincho", serif;
+  font-size: 0.5em;
+  font-weight: normal;
+}
+
+header {
+  background-color: color-mix(in srgb, #fff, transparent 50%);
+  backdrop-filter: blur(16px);
+  width: fit-content;
+  height: fit-content;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  padding: 100px 30px 80px;
+}
+header h1 {
+  font-family: "Cactus Classical Serif", serif;
+  font-size: clamp(1.875rem, 3.33vw, 2.5rem);
+  margin-bottom: 80px;
+}
+header h1 span {
+  display: block;
+  font-size: 0.7em;
+}
+header #ham-btn {
+  display: none;
+  /* pc画面では表示させない */
+}
+
+.pc_nav li {
+  margin-bottom: 20px;
+}
+.pc_nav li a {
+  font-weight: bold;
+  display: block;
+  padding: 4px 0;
+  text-decoration: underline transparent;
+  text-underline-offset: 0.3em;
+  transition: text-decoration 0.3s ease;
+}
+.pc_nav li a:hover {
+  text-decoration: underline;
+}
+.pc_nav li:nth-of-type(n + 5) {
+  width: 40px;
+  margin-bottom: 10px;
+  transition: opacity 0.3s ease;
+}
+.pc_nav li:nth-of-type(n + 5):hover {
+  opacity: 0.6;
+}
+
+.main_visual {
+  max-width: 100%;
+  max-height: 100vh;
+  padding: 30px 30px 30px 60px;
+}
+.main_visual li {
+  max-width: 100%;
+  height: calc(100vh - 60px);
+  max-height: 100vh;
+}
+.main_visual li img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#newsList {
+  max-width: 600px;
+  margin: 0 auto;
+  font-family: "Zen Old Mincho", serif;
+}
+#newsList dt {
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+#newsList dt:nth-of-type(n + 4) {
+  display: none;
+}
+#newsList dd {
+  margin-bottom: 32px;
+}
+#newsList dd:nth-of-type(n + 4) {
+  display: none;
+}
+
+.about_wrapper {
+  font-family: "Zen Old Mincho", serif;
+  margin: 0 auto;
+  text-align: center;
+}
+.about_wrapper h3 {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  margin: 80px 0;
+  text-indent: -2em;
+}
+.about_wrapper h3 span {
+  display: block;
+  text-indent: 4em;
+}
+.about_wrapper .lead {
+  line-height: 2;
+}
+.about_wrapper .lead .sp {
+  display: none;
+}
+
+.parallax {
+  width: 100%;
+  height: 100vh;
+  background: url(../img/parallax.webp) no-repeat center/cover fixed;
+  /* iOSでは崩れて見えてしまうらしい */
+}
+
+.item_wrapper {
+  margin: 0 auto;
+  display: flex;
+  gap: 0 10px;
+}
+
+.access_wrapper {
+  max-width: 780px;
+  margin: 0 auto;
+}
+.access_wrapper .g_map {
+  width: 100%;
+  aspect-ratio: 2/1;
+  margin-bottom: 50px;
+  filter: grayscale(0.3);
+}
+.access_wrapper .g_map iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.access_wrapper .access_inner {
+  display: flex;
+  justify-content: space-between;
+}
+.access_wrapper .access_inner dl {
+  width: 45%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-family: "Cactus Classical Serif", serif;
+}
+.access_wrapper .access_inner dl dt {
+  width: 30%;
+  margin-bottom: 16px;
+}
+.access_wrapper .access_inner dl dd {
+  width: 70%;
+  margin-bottom: 16px;
+}
+.access_wrapper .tel {
+  font-size: 32px;
+  pointer-events: none;
+}
+.access_wrapper .mail {
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 0.4em;
+  transition: text-decoration 0.3s ease;
+}
+.access_wrapper .mail:hover {
+  text-decoration: underline 1px currentColor;
+}
+
+.shop_list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2px;
+  background-color: #fff;
+  position: relative;
+  /* z-indexを指定したいのでpositionかける */
+  z-index: 150;
+  border-bottom: 2px solid #fff;
+}
+.shop_list li {
+  aspect-ratio: 4/3;
+  position: relative;
+}
+.shop_list li:nth-of-type(1) {
+  background: url(../img/shop1.webp) no-repeat center/cover;
+}
+.shop_list li:nth-of-type(2) {
+  background: url(../img/shop2.webp) no-repeat center/cover;
+}
+.shop_list li:nth-of-type(3) {
+  background: url(../img/shop3.webp) no-repeat center/cover;
+}
+.shop_list li:nth-of-type(4) {
+  background: url(../img/shop4.webp) no-repeat center/cover;
+}
+.shop_list li:nth-of-type(5) {
+  background: url(../img/shop5.webp) no-repeat center/cover;
+}
+.shop_list li:nth-of-type(6) {
+  background: url(../img/shop6.webp) no-repeat center/cover;
+}
+.shop_list li a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+  text-shadow: 0 0 4px #000;
+  font-size: 22px;
+  backdrop-filter: brightness(0.5);
+  transition: backdrop-filter 0.3s ease;
+}
+.shop_list li a:hover {
+  backdrop-filter: brightness(1);
+}
+
+.cta {
+  position: fixed;
+  width: 60px;
+  aspect-ratio: 1/4;
+  background-color: #f9c0d7;
+  letter-spacing: 0.1em;
+  top: 50%;
+  right: 0;
+  translate: 0 -50%;
+  writing-mode: vertical-rl;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Zen Old Mincho", serif;
+  z-index: 120;
+  transition: background-color 0.3s ease;
+  color: currentColor;
+  font-weight: 600;
+  border-radius: 1em 0 0 1em;
+  outline: 2px dotted #fff;
+  outline-offset: -6px;
+}
+.cta:hover {
+  background-color: color-mix(in srgb, #f9c0d7, #333 15%);
+  outline: 2px dotted #fff;
+}
+
+footer {
+  background-color: #333;
+  color: #fff;
+  padding: 30px 0;
+  text-align: center;
+  position: relative;
+  z-index: 110;
+}
+footer .footer_logo {
+  font-size: clamp(1.25rem, 1.0625rem + 0.75vw, 1.625rem);
+  font-family: "Cactus Classical Serif", serif;
+  margin-bottom: 10px;
+}
+footer .copyright {
+  font-size: 12px;
+  font-family: "Cactus Classical Serif", serif;
+}
+
+#sp_nav {
+  display: none;
+  /* pcでは表示させない */
+}
+
+@media (width <= 1300px) {
+  header {
+    padding: 100px 10px 80px;
+  }
+  #newsList {
+    max-width: 600px;
+    text-indent: 2em;
+  }
+  .access_wrapper {
+    max-width: 560px;
+  }
+  .item_wrapper {
+    max-width: 600px;
+  }
+}
+@media (width <= 960px) {
+  .page_section {
+    padding: 40px 20px;
+  }
+  .page_section h2 {
+    margin-bottom: 32px;
+  }
+  .pc_nav {
+    display: none;
+  }
+  header {
+    width: 100%;
+    height: 80px;
+    z-index: 180;
+    /* sp表示では.shop_listの上に重なるように指定する */
+    padding: 0 0 0 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  header h1 {
+    font-size: clamp(1.5rem, 1.2321rem + 1.0714vw, 1.875rem);
+    margin-bottom: 0;
+  }
+  header h1 span {
+    display: inline-block;
+    text-indent: 0.5em;
+  }
+  header #ham-btn {
+    display: block;
+  }
+  .main_visual {
+    max-height: 70vh;
+    padding: 100px 20px 20px;
+  }
+  .main_visual li {
+    max-width: 100%;
+    height: calc(70vh - 120px);
+  }
+  #newsList {
+    text-indent: 0;
+  }
+  #newsList dt,
+  #newsList dd {
+    font-size: clamp(0.875rem, 0.7931rem + 0.3448vw, 1rem);
+  }
+  .about_wrapper h3 {
+    margin: 32px 0;
+  }
+  .about_wrapper .lead {
+    font-size: clamp(0.875rem, 0.7931rem + 0.3448vw, 1rem);
+  }
+  .about_wrapper .lead .sp {
+    display: block;
+  }
+  .parallax {
+    height: 60vh;
+    background: url(../img/parallax.webp) no-repeat center/cover scroll;
+    /* fixedではiOSでは崩れて見えてしまうらしい → scrollに変更*/
+  }
+  .item_wrapper {
+    flex-direction: column;
+    gap: 10px 0;
+  }
+  .item_wrapper p {
+    width: min(100%, 480px);
+    margin: 0 auto;
+  }
+  .access_wrapper .access_inner {
+    flex-direction: column;
+  }
+  .access_wrapper .access_inner dl {
+    width: 100%;
+  }
+  .access_wrapper .access_inner dl dt {
+    text-indent: 1em;
+  }
+  .access_wrapper .tel {
+    pointer-events: all;
+  }
+  .cta {
+    font-size: clamp(0.75rem, 0.5862rem + 0.6897vw, 1rem);
+    width: min(10vw, 60px);
+    aspect-ratio: 0;
+    padding: 1rem 0;
+    top: 40%;
+  }
+  #sp_nav {
+    background-color: color-mix(in srgb, #fff, transparent 50%);
+    backdrop-filter: blur(16px);
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 160;
+  }
+  #sp_nav ul {
+    width: 80%;
+    margin: 100px auto 0;
+  }
+  #sp_nav ul li {
+    margin-bottom: 20px;
+  }
+  #sp_nav ul li a {
+    font-size: clamp(1rem, 0rem + 3.3333vw, 2rem);
+    font-weight: bold;
+    display: block;
+    padding: 0.5em 0;
+    border-bottom: 2px solid currentColor;
+  }
+  #sp_nav ul li:nth-of-type(n + 5) {
+    width: max(8vw, 40px);
+    margin-bottom: 10px;
+  }
+  #sp_nav ul li:nth-of-type(n + 5) a {
+    border-bottom: none;
+  }
+}
+#g_form {
+  max-width: 600px;
+  margin: 0 auto 100px;
+  font-family: "Zen Old Mincho", serif;
+}
+#g_form dt {
+  margin-bottom: 0.5rem;
+}
+#g_form dd {
+  margin-bottom: 2rem;
+}
+
+.textbox-1 {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #969da3;
+  border-radius: 3px;
+  color: #333;
+  font-size: 1em;
+  line-height: 1.5;
+}
+
+.textbox-1::placeholder {
+  color: #999;
+}
+
+.radio-3 {
+  border: none;
+  display: flex;
+  gap: 0 0.8em;
+}
+
+.radio-3 label {
+  display: flex;
+  align-items: center;
+  gap: 0 0.5em;
+  position: relative;
+  width: calc((100% - 1.6em) / 3);
+  max-width: 200px;
+  margin-bottom: 0.4em;
+  padding: 0.5em 0.7em;
+  border: 1px solid #f9c0d7;
+  border-radius: 3px;
+  background-color: rgba(249, 192, 215, 0.1490196078);
+  cursor: pointer;
+}
+
+.radio-3 label:has(:checked) {
+  background-color: #f9c0d7;
+}
+
+.radio-3 label::before,
+.radio-3 label:has(:checked)::after {
+  border-radius: 50%;
+  content: "";
+}
+
+.radio-3 label::before {
+  width: 14px;
+  height: 14px;
+  background-color: #fff;
+}
+
+.radio-3 label:has(:checked)::after {
+  position: absolute;
+  top: 50%;
+  left: calc(7px + 0.7em);
+  transform: translate(-50%, -50%);
+  width: 7px;
+  height: 7px;
+  background-color: #f9c0d7;
+}
+
+.radio-3 input {
+  display: none;
+}
+
+@media (width < 560px) {
+  .radio-3 {
+    flex-direction: column;
+    gap: 0.4em 0;
+  }
+  .radio-3 label {
+    width: 100%;
+  }
+}
+.button-36 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 250px;
+  margin: 0 auto;
+  padding: 0.9em 2em;
+  border: 1px solid #f9c0d7;
+  border-radius: 5px;
+  background-color: #fff;
+  font-size: 1em;
+  transition: all 0.3s ease;
+}
+
+.button-36:hover {
+  background-color: #f9c0d7;
+}
+
+#thanks p {
+  font-family: "Zen Old Mincho", serif;
+  text-align: center;
+  line-height: 2;
+  margin-bottom: 100px;
+}
+#thanks a {
+  margin-bottom: 100px;
+}/*# sourceMappingURL=style.css.map */

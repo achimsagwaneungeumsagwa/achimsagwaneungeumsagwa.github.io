@@ -1,0 +1,725 @@
+@use "reset";
+
+// 変数の登録
+// ==========================================================
+// フォント
+$font_ja: "Zen Old Mincho", serif;
+$font_en: "Cactus Classical Serif", serif;
+
+// 色
+$color_bg: #fff;
+$color_text: #333;
+
+
+// 共通設定
+// ==========================================================
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    background-color: $color_bg;
+    color: $color_text;
+
+    a {
+        color: $color_text;
+        font-family: $font_en;
+    }
+}
+
+.page_section {
+    padding: 100px 20px;
+    // min-height: 100vh;
+    /* 中身がない状態のとりあえずの設定、あとで消す */
+
+    h2 {
+        font-family: $font_en;
+        text-align: center;
+        // font-size: 32px;
+        font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+        font-weight: bold;
+        margin-bottom: 50px;
+        letter-spacing: 0.08em;
+
+        &::after {
+            display: block;
+            content: attr(data-ja);
+            /* <h2>タグに指定したdata属性をattr()で呼び出す */
+            font-family: $font_ja;
+            font-size: 0.5em;
+            font-weight: normal;
+        }
+    }
+
+}
+
+// header
+// ==========================================================
+header {
+    background-color: color-mix(in srgb, $color_bg, transparent 50%);
+    backdrop-filter: blur(16px);
+    width: fit-content;
+    height: fit-content;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    padding: 100px 30px 80px;
+
+    h1 {
+        font-family: $font_en;
+        // font-size: 40px;
+        font-size: clamp(1.875rem, 3.33vw, 2.5rem);
+        margin-bottom: 80px;
+
+        span {
+            display: block;
+            font-size: .7em;
+        }
+    }
+
+    #ham-btn {
+        display: none;
+        /* pc画面では表示させない */
+    }
+
+    // .hamburger {
+    //     padding: 20px 0 0;
+    // }
+
+    // #ham-btn {
+    //     display: block;
+    // }
+}
+
+// pc_nav
+// ==========================================================
+.pc_nav {
+
+    li {
+        margin-bottom: 20px;
+        // border: 1px solid #000;
+
+        a {
+            font-weight: bold;
+            display: block;
+            padding: 4px 0;
+            text-decoration: underline transparent;
+            text-underline-offset: .3em;
+            transition: text-decoration 0.3s ease;
+            // border-bottom: 2px solid transparent;
+
+            &:hover {
+                text-decoration: underline;
+                // border-bottom: 2px solid #000;
+                // width: 100%;
+            }
+        }
+
+        &:nth-of-type(n + 5) {
+            width: 40px;
+            margin-bottom: 10px;
+            transition: opacity 0.3s ease;
+
+            &:hover {
+                opacity: 0.6;
+            }
+        }
+    }
+}
+
+
+// mainvisual
+// ==========================================================
+.main_visual {
+    max-width: 100%;
+    max-height: 100vh;
+    padding: 30px 30px 30px 60px;
+
+
+
+    li {
+        max-width: 100%;
+        height: calc(100vh - 60px);
+        max-height: 100vh;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+}
+
+
+// section news
+// ==========================================================
+#newsList {
+    max-width: 600px;
+    margin: 0 auto;
+    font-family: $font_ja;
+
+    dt {
+        margin-bottom: 8px;
+        font-weight: bold;
+
+        &:nth-of-type(n + 4) {
+            display: none;
+        }
+    }
+
+    dd {
+        margin-bottom: 32px;
+
+        &:nth-of-type(n + 4) {
+            display: none;
+        }
+    }
+}
+
+// section about
+// ==========================================================
+.about_wrapper {
+    font-family: $font_ja;
+    margin: 0 auto;
+    text-align: center;
+
+    h3 {
+        font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+        margin: 80px 0;
+        text-indent: -2em;
+
+        span {
+            display: block;
+            // margin-left: 6em;
+            text-indent: 4em;
+        }
+    }
+
+    .lead {
+        line-height: 2;
+
+        .sp {
+            display: none;
+            // pc表示のときは改行を無効にする
+        }
+    }
+}
+
+// parallax
+// ==========================================================
+.parallax {
+    width: 100%;
+    height: 100vh;
+    // background: url(../img/parallax.webp) no-repeat center/cover;
+    // background-attachment: fixed;
+    // まとめて記述できるよ ↓
+    background: url(../img/parallax.webp) no-repeat center/cover fixed;
+    /* iOSでは崩れて見えてしまうらしい */
+}
+
+// sectoin item
+// ==========================================================
+.item_wrapper {
+    margin: 0 auto;
+    display: flex;
+    gap: 0 10px;
+}
+
+// section access
+// ==========================================================
+.access_wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+
+    .g_map {
+        width: 100%;
+        aspect-ratio: 2/ 1;
+        margin-bottom: 50px;
+        filter: grayscale(0.3);
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .access_inner {
+        display: flex;
+        justify-content: space-between;
+
+        dl {
+            width: 45%;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            font-family: $font_en;
+
+            dt {
+                width: 30%;
+                margin-bottom: 16px;
+            }
+
+            dd {
+                width: 70%;
+                margin-bottom: 16px;
+            }
+        }
+    }
+
+    // 電話番号のリンク
+    .tel {
+        font-size: 32px;
+        pointer-events: none;
+        // pc表示ではクリックを無効にする、「all」にすれば有効になる
+    }
+
+    .mail {
+        text-decoration: underline 1px transparent;
+        text-underline-offset: .4em;
+        transition: text-decoration 0.3s ease;
+
+        &:hover {
+            text-decoration: underline 1px currentColor;
+        }
+    }
+}
+
+// shop-list
+// ==========================================================
+.shop_list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    // auto-fit:子要素の数に合わせて均等に幅が割り当てられる
+    // minmax:最小幅と最大幅をまとめて指定できる
+    // 最小幅まで小さくなれば、自動的に折り返し表示になる（便利～）
+    gap: 2px;
+    background-color: $color_bg;
+    position: relative;
+    /* z-indexを指定したいのでpositionかける */
+    z-index: 150;
+    border-bottom: 2px solid $color_bg;
+
+    li {
+        aspect-ratio: 4/ 3;
+        position: relative;
+
+        &:nth-of-type(1) {
+            background: url(../img/shop1.webp)no-repeat center/cover;
+        }
+
+        &:nth-of-type(2) {
+            background: url(../img/shop2.webp)no-repeat center/cover;
+        }
+
+        &:nth-of-type(3) {
+            background: url(../img/shop3.webp)no-repeat center/cover;
+        }
+
+        &:nth-of-type(4) {
+            background: url(../img/shop4.webp)no-repeat center/cover;
+        }
+
+        &:nth-of-type(5) {
+            background: url(../img/shop5.webp)no-repeat center/cover;
+        }
+
+        &:nth-of-type(6) {
+            background: url(../img/shop6.webp)no-repeat center/cover;
+        }
+
+        a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            color: #fff;
+            text-shadow: 0 0 4px #000;
+            font-size: 22px;
+            backdrop-filter: brightness(0.5);
+            transition: backdrop-filter 0.3s ease;
+
+            &:hover {
+                backdrop-filter: brightness(1);
+            }
+        }
+    }
+}
+
+// CTAボタン
+// ==========================================================
+.cta {
+    position: fixed;
+    width: 60px;
+    aspect-ratio: 1 /4;
+    background-color: #f9c0d7;
+    letter-spacing: 0.1em;
+    top: 50%;
+    right: 0;
+    translate: 0 -50%;
+    writing-mode: vertical-rl;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: $font_ja;
+    z-index: 120;
+    transition: background-color 0.3s ease;
+    color: currentColor;
+    font-weight: 600;
+    border-radius: 1em 0 0 1em;
+    outline: 2px dotted #fff;
+    outline-offset: -6px;
+
+    &:hover {
+        background-color: color-mix(in srgb, #f9c0d7, #333 15%);
+        outline: 2px dotted #fff;
+    }
+}
+
+// footer
+// ==========================================================
+footer {
+    background-color: $color_text;
+    color: $color_bg;
+    padding: 30px 0;
+    text-align: center;
+    position: relative;
+    z-index: 110;
+
+    .footer_logo {
+        font-size: clamp(1.25rem, 1.0625rem + 0.75vw, 1.625rem);
+        font-family: $font_en;
+        margin-bottom: 10px;
+    }
+
+    .copyright {
+        font-size: 12px;
+        font-family: $font_en;
+    }
+}
+
+// sp_nav
+// ==========================================================
+#sp_nav {
+    display: none;
+    /* pcでは表示させない */
+}
+
+// media query
+// ==========================================================
+
+@media (width <=1300px) {
+    header {
+        padding: 100px 10px 80px;
+    }
+
+    #newsList {
+        max-width: 600px;
+        text-indent: 2em;
+    }
+
+    .access_wrapper {
+        max-width: 560px;
+    }
+
+    .item_wrapper {
+        max-width: 600px;
+    }
+}
+
+@media (width <=960px) {
+
+    .page_section {
+        padding: 40px 20px;
+
+        h2 {
+            margin-bottom: 32px;
+        }
+    }
+
+    .pc_nav {
+        display: none;
+    }
+
+    header {
+        width: 100%;
+        height: 80px;
+        z-index: 180;
+        /* sp表示では.shop_listの上に重なるように指定する */
+        padding: 0 0 0 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        h1 {
+            font-size: clamp(1.5rem, 1.2321rem + 1.0714vw, 1.875rem);
+            margin-bottom: 0;
+
+            span {
+                display: inline-block;
+                text-indent: .5em;
+            }
+        }
+
+        #ham-btn {
+            display: block;
+        }
+    }
+
+
+    .main_visual {
+        max-height: 70vh;
+        padding: 100px 20px 20px;
+
+        li {
+            max-width: 100%;
+            height: calc(70vh - 120px);
+        }
+    }
+
+    #newsList {
+        text-indent: 0;
+
+        dt,
+        dd {
+            font-size: clamp(0.875rem, 0.7931rem + 0.3448vw, 1rem);
+        }
+    }
+
+    .about_wrapper {
+        h3 {
+            margin: 32px 0;
+        }
+
+        .lead {
+            font-size: clamp(0.875rem, 0.7931rem + 0.3448vw, 1rem);
+
+            .sp {
+                display: block;
+            }
+        }
+    }
+
+    .parallax {
+        height: 60vh;
+        background: url(../img/parallax.webp) no-repeat center/cover scroll;
+        /* fixedではiOSでは崩れて見えてしまうらしい → scrollに変更*/
+    }
+
+    .item_wrapper {
+        flex-direction: column;
+        gap: 10px 0;
+
+        p {
+            width: min(100%, 480px);
+            margin: 0 auto;
+        }
+    }
+
+    .access_wrapper {
+        .access_inner {
+            flex-direction: column;
+
+            dl {
+                width: 100%;
+
+                dt {
+                    text-indent: 1em;
+                }
+            }
+        }
+
+        .tel {
+            pointer-events: all;
+            // sp表示では none → all にしてクリックを有効にする
+        }
+    }
+
+    .cta {
+        font-size: clamp(0.75rem, 0.5862rem + 0.6897vw, 1rem);
+        width: min(10vw, 60px);
+        aspect-ratio: 0;
+        padding: 1rem 0;
+        top: 40%;
+    }
+
+    #sp_nav {
+        background-color: color-mix(in srgb, $color_bg, transparent 50%);
+        backdrop-filter: blur(16px);
+        // display: block;
+        display: none;
+        // jQuery[fade][slide]で表示させるならdisplay:none;で非表示でも大丈夫
+        position: fixed;
+        // width: 100%;
+        // height: calc(100vh - 80px);
+        inset: 0;
+        z-index: 160;
+
+        ul {
+            width: 80%;
+            margin: 100px auto 0;
+
+            li {
+                margin-bottom: 20px;
+
+                a {
+                    font-size: clamp(1rem, 0rem + 3.3333vw, 2rem);
+                    font-weight: bold;
+                    // background-color: #fff;
+                    display: block;
+                    padding: .5em 0;
+                    border-bottom: 2px solid currentColor;
+                }
+
+                &:nth-of-type(n + 5) {
+                    width: max(8vw, 40px);
+                    margin-bottom: 10px;
+
+                    a {
+                        border-bottom: none;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// form 
+// ==========================================================
+#g_form {
+    max-width: 600px;
+    margin: 0 auto 100px;
+    font-family: $font_ja;
+
+    dt {
+        margin-bottom: 0.5rem;
+    }
+
+    dd {
+        margin-bottom: 2rem;
+    }
+
+}
+
+// Foamのスニペット 
+// ==========================================================
+.textbox-1 {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #969da3;
+    border-radius: 3px;
+    color: #333;
+    font-size: 1em;
+    line-height: 1.5;
+}
+
+.textbox-1::placeholder {
+    color: #999;
+}
+
+.radio-3 {
+    border: none;
+    display: flex;
+    gap: 0 0.8em;
+}
+
+.radio-3 label {
+    display: flex;
+    align-items: center;
+    gap: 0 .5em;
+    position: relative;
+    // width: calc(100% / 3);
+    width: calc((100% - 1.6em)/ 3);
+    max-width: 200px;
+    margin-bottom: .4em;
+    padding: .5em .7em;
+    border: 1px solid #f9c0d7;
+    border-radius: 3px;
+    background-color: #f9c0d726;
+    cursor: pointer;
+}
+
+.radio-3 label:has(:checked) {
+    background-color: #f9c0d7;
+    // color: #fff;
+}
+
+.radio-3 label::before,
+.radio-3 label:has(:checked)::after {
+    border-radius: 50%;
+    content: '';
+}
+
+.radio-3 label::before {
+    width: 14px;
+    height: 14px;
+    background-color: #fff;
+}
+
+.radio-3 label:has(:checked)::after {
+    position: absolute;
+    top: 50%;
+    left: calc(7px + .7em);
+    transform: translate(-50%, -50%);
+    width: 7px;
+    height: 7px;
+    background-color: #f9c0d7;
+}
+
+.radio-3 input {
+    display: none;
+}
+
+@media (width < 560px) {
+    .radio-3 {
+        flex-direction: column;
+        gap: 0.4em 0;
+    }
+
+    .radio-3 label {
+        width: 100%;
+    }
+
+}
+
+.button-36 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 250px;
+    margin: 0 auto;
+    padding: .9em 2em;
+    border: 1px solid #f9c0d7;
+    border-radius: 5px;
+    background-color: #fff;
+    // color: #f9c0d7;
+    font-size: 1em;
+    transition: all 0.3s ease;
+}
+
+.button-36:hover {
+    // border: none;
+    background-color: #f9c0d7;
+    // color: #fff;
+    // font-weight: 600;
+}
+
+
+// thanks
+// ==========================================================
+#thanks {
+    p {
+        font-family: $font_ja;
+        text-align: center;
+        line-height: 2;
+        margin-bottom: 100px;
+    }
+
+    a {
+        margin-bottom: 100px;
+    }
+}
