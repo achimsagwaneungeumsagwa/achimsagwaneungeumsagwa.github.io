@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="パーソナルカラーやキーワードから、自分に似合うコスメを探せる早見帳です。">
+  <title>パーソナルカラー＆コスメ早見帳</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="パーソナルカラー＆コスメ早見帳 ホーム">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span class="brand-name">COLOR<span>NOTE</span></span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="#catalog">コスメ一覧</a>
+        <a href="#guide">使い方</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> FIND YOUR COLOR</p>
+          <h1 id="hero-title">「似合う」が見つかる、<br><span>コスメの早見帳。</span></h1>
+          <p class="hero-description">パーソナルカラーをヒントに、毎日のメイクがもっと楽しくなる色を見つけましょう。</p>
+          <a class="button button-primary" href="#catalog">コスメを見つける <span aria-hidden="true">→</span></a>
+          <div class="hero-note">
+            <img src="https://placehold.jp/150x150.png?text=User" alt="コスメを楽しむユーザーのアバター" width="44" height="44">
+            <p><strong>色選びを、もっと気軽に。</strong><br>自分らしいカラーを探してみよう</p>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://placehold.jp/800x400.png?text=Main+Visual" alt="パーソナルカラーとコスメをイメージしたメインビジュアル">
+          <span class="visual-label">YOUR COLOR, YOUR BEAUTY</span>
+          <span class="visual-sparkle sparkle-one" aria-hidden="true">✳</span>
+          <span class="visual-sparkle sparkle-two" aria-hidden="true">✦</span>
+        </div>
+      </div>
+      <div class="hero-decoration" aria-hidden="true"></div>
+    </section>
+
+    <section class="catalog section-space" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <p class="eyebrow">COLOR COSME CATALOG</p>
+        <h2 id="catalog-title">あなたに似合う色を探そう</h2>
+        <p>気になるパーソナルカラーやキーワードで絞り込めます。</p>
+      </div>
+
+      <div class="catalog-tools">
+        <div class="filter-group" role="group" aria-label="パーソナルカラーで絞り込む">
+          <button class="filter-button is-active" type="button" data-color="all" aria-pressed="true">すべて</button>
+          <button class="filter-button" type="button" data-color="イエベ春" aria-pressed="false">イエベ春</button>
+          <button class="filter-button" type="button" data-color="ブルベ夏" aria-pressed="false">ブルベ夏</button>
+          <button class="filter-button" type="button" data-color="イエベ秋" aria-pressed="false">イエベ秋</button>
+          <button class="filter-button" type="button" data-color="ブルベ冬" aria-pressed="false">ブルベ冬</button>
+        </div>
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">コスメをキーワードで検索</span>
+          <input id="cosme-search" type="search" placeholder="アイテム名・説明で検索" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="results-heading">
+        <p id="result-count" class="result-count" aria-live="polite">コスメを読み込んでいます…</p>
+        <p class="results-caption">DAILY COLOR PICKS</p>
+      </div>
+      <p class="loading-message" id="loading-message" role="status">コスメを読み込んでいます…</p>
+      <div class="error-message" id="error-message" role="alert" hidden>
+        <p>コスメ情報を読み込めませんでした。</p>
+        <button class="button button-secondary" id="retry-button" type="button">もう一度試す</button>
+      </div>
+      <div class="cosme-grid" id="cosme-list" aria-live="polite" aria-busy="true"></div>
+      <p class="empty-message" id="empty-message" hidden>条件に合うアイテムが見つかりませんでした。キーワードやカラーを変えてお試しください。</p>
+
+      <template id="cosme-card-template">
+        <article class="cosme-card">
+          <div class="card-image-wrap">
+            <img class="card-image" src="https://placehold.jp/600x400.png?text=Item" alt="コスメアイテムのイメージ">
+            <span class="category-label"></span>
+          </div>
+          <div class="card-content">
+            <p class="card-color"></p>
+            <h3 class="card-title"></h3>
+            <p class="card-description"></p>
+            <span class="card-link" aria-hidden="true">色選びのヒント <span>↗</span></span>
+          </div>
+        </article>
+      </template>
+    </section>
+
+    <section class="guide section-space" id="guide" aria-labelledby="guide-title">
+      <div class="guide-inner">
+        <div class="guide-heading">
+          <p class="eyebrow">HOW TO USE</p>
+          <h2 id="guide-title">使い方はかんたん、<br>3ステップ。</h2>
+          <p>迷ったときは、まず気になる色からチェック。</p>
+        </div>
+        <ol class="guide-steps">
+          <li><span class="step-number">01</span><div><h3>カラーを選ぶ</h3><p>自分のパーソナルカラーを選択します。</p></div></li>
+          <li><span class="step-number">02</span><div><h3>アイテムを探す</h3><p>キーワード検索で気になるコスメを絞り込み。</p></div></li>
+          <li><span class="step-number">03</span><div><h3>色選びの参考に</h3><p>紹介文をヒントに、自分らしい色を見つけよう。</p></div></li>
+        </ol>
+      </div>
+      <span class="guide-decoration" aria-hidden="true">COLOR<br>IS YOU</span>
+    </section>
+
+    <section class="faq section-space" id="faq" aria-labelledby="faq-title">
+      <div class="section-heading">
+        <p class="eyebrow">GOOD TO KNOW</p>
+        <h2 id="faq-title">よくある質問</h2>
+        <p>パーソナルカラーと早見帳について</p>
+      </div>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-1"><span class="faq-number">01</span><span>パーソナルカラーとは何ですか？</span><span class="faq-toggle" aria-hidden="true"></span></button></h3>
+          <div class="faq-answer" id="faq-answer-1" aria-hidden="true"><div class="faq-answer-inner"><p>肌や髪、瞳の色などから、その人の魅力を引き立てる色の傾向を見つける考え方です。一般的にイエベ春・ブルベ夏・イエベ秋・ブルベ冬の4タイプに分けられます。</p></div></div>
+        </article>
+        <article class="faq-item">
+          <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-2"><span class="faq-number">02</span><span>自分のタイプがわからない場合は？</span><span class="faq-toggle" aria-hidden="true"></span></button></h3>
+          <div class="faq-answer" id="faq-answer-2" aria-hidden="true"><div class="faq-answer-inner"><p>診断結果がまだない方は「すべて」から自由に見比べてみてください。診断は照明や肌の状態でも印象が変わるため、専門家への相談もおすすめです。</p></div></div>
+        </article>
+        <article class="faq-item">
+          <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-3"><span class="faq-number">03</span><span>掲載されているコスメ情報は実際の商品ですか？</span><span class="faq-toggle" aria-hidden="true"></span></button></h3>
+          <div class="faq-answer" id="faq-answer-3" aria-hidden="true"><div class="faq-answer-inner"><p>このページは使い方を紹介するデモです。外部APIの投稿データをコスメ情報のサンプルに変換しているため、商品名や説明は実在の商品情報ではありません。</p></div></div>
+        </article>
+        <article class="faq-item">
+          <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-4"><span class="faq-number">04</span><span>APIから取得したデータはどう扱われますか？</span><span class="faq-toggle" aria-hidden="true"></span></button></h3>
+          <div class="faq-answer" id="faq-answer-4" aria-hidden="true"><div class="faq-answer-inner"><p>JSONPlaceholderから取得したデータは、このページ上で表示するためだけに利用します。アカウント情報などの入力や保存は行いません。</p></div></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#" aria-label="ページの先頭へ">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span class="brand-name">COLOR<span>NOTE</span></span>
+    </a>
+    <p>掲載情報はデモ用です。データ取得にはJSONPlaceholder APIを利用しています。</p>
+    <small>&copy; <span id="current-year">2026</span> COLOR NOTE</small>
+  </footer>
+</body>
+</html>

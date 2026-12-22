@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#062820">
+  <meta name="description" content="深いエメラルドのテーブルで遊ぶ、ピラミッドソリティア。">
+  <title>ピラミッドソリティア | エメラルド・ラウンジ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ピラミッドソリティアのトップ">
+        <span class="brand-ornament" aria-hidden="true">♜</span>
+        <span class="brand-copy">
+          <span class="brand-title">ピラミッド</span>
+          <span class="brand-subtitle">エメラルド・ラウンジ</span>
+        </span>
+      </a>
+
+      <div class="game-stats" aria-label="ゲームの記録">
+        <div class="stat">
+          <span class="stat-label">得点</span>
+          <strong id="score-value">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">残り枚数</span>
+          <strong id="cards-left-value">52</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">時間</span>
+          <strong id="timer-value">00:00</strong>
+        </div>
+        <div class="stat best-stat">
+          <span class="stat-label">最高得点</span>
+          <strong id="best-score-value">—</strong>
+        </div>
+      </div>
+
+      <nav class="game-actions" aria-label="ゲーム操作">
+        <button class="control-button control-button-primary" id="new-game-button" type="button">
+          <span class="button-icon" aria-hidden="true">＋</span>新しいゲーム
+        </button>
+        <button class="control-button rules-button" id="rules-button" type="button">
+          <span class="button-icon" aria-hidden="true">☷</span>ルール
+        </button>
+      </nav>
+    </header>
+
+    <main class="game-main">
+      <div class="table-heading">
+        <h1>ピラミッドソリティア</h1>
+        <p class="table-intro">合計13になるカードを見つけて、ピラミッドを崩していきましょう。</p>
+      </div>
+
+      <div class="game-status" id="game-status" role="status" aria-live="polite"></div>
+      <section class="table-surface" aria-label="ソリティアのゲーム盤">
+        <div class="loading-screen" id="loading-screen" role="status" aria-live="polite" hidden>
+          <span class="loading-spinner" aria-hidden="true"></span>
+          <p>カードをシャッフルしています</p>
+          <span class="loading-caption">準備中です</span>
+        </div>
+
+        <div class="pyramid-board" id="pyramid-board" aria-label="7段のピラミッド"></div>
+
+        <div class="lower-table">
+          <div class="pile-area">
+            <div class="pile-column">
+              <span class="pile-label">山札</span>
+              <div id="stock-pile" class="pile-slot"></div>
+            </div>
+            <div class="pile-column">
+              <span class="pile-label">捨て札</span>
+              <div id="waste-pile" class="pile-slot"></div>
+            </div>
+          </div>
+          <p class="move-count">手数 <strong id="moves-value">0</strong></p>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="bottom-actions" aria-label="ゲーム中の操作">
+      <button class="bottom-action-button" id="undo-button" type="button" disabled>
+        <span class="action-icon" aria-hidden="true">↶</span>
+        <span>1手戻す</span>
+      </button>
+      <button class="bottom-action-button recycle-action" id="recycle-button" type="button" disabled>
+        <span class="action-icon" aria-hidden="true">⟳</span>
+        <span class="action-copy"><span>捨て札を戻す</span><span class="recycle-count" id="recycle-count">残り2回</span></span>
+      </button>
+      <button class="bottom-action-button" id="hint-button" type="button">
+        <span class="action-icon" aria-hidden="true">✧</span>
+        <span>ヒント</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <div class="celebration" id="celebration" aria-hidden="true" hidden>
+    <span>✦</span><span>✧</span><span>◆</span><span>✦</span><span>✧</span><span>◆</span>
+    <span>✦</span><span>✧</span><span>◆</span><span>✦</span><span>✧</span><span>◆</span>
+    <span>✦</span><span>✧</span><span>◆</span><span>✦</span><span>✧</span><span>◆</span>
+    <span>✦</span><span>✧</span><span>◆</span><span>✦</span><span>✧</span><span>◆</span>
+  </div>
+
+  <dialog class="game-dialog rules-dialog" id="rules-dialog" aria-labelledby="rules-title">
+    <form method="dialog">
+      <button class="dialog-close" aria-label="ルールを閉じる">×</button>
+    </form>
+    <p class="dialog-kicker">遊び方</p>
+    <h2 id="rules-title">遊び方</h2>
+    <p class="dialog-lead">ピラミッドのカードをすべて取り除けばクリアです。</p>
+    <ol class="rules-list">
+      <li><span>1</span><p><strong>合計13のペアを消す</strong><br>上にカードが重なっていないピラミッドのカードと、捨て札の一番上のカードを使えます。</p></li>
+      <li><span>2</span><p><strong>Kは1枚で消せる</strong><br>キング（K）は13なので、選ぶだけで取り除けます。</p></li>
+      <li><span>3</span><p><strong>山札をめくる</strong><br>使えるカードがないときは山札を選びます。空になったら捨て札を最大2回戻せます。</p></li>
+      <li><span>4</span><p><strong>操作を戻す・ヒントを見る</strong><br>「1手戻す」で直前の操作を戻し、「ヒント」で今消せるカードを確認できます。</p></li>
+    </ol>
+    <p class="rules-values">エース=1　2〜10=その数字　ジャック=11　クイーン=12　キング=13</p>
+    <button class="dialog-button" type="button" data-close-dialog="rules-dialog">ゲームに戻る</button>
+  </dialog>
+
+  <dialog class="game-dialog result-dialog" id="result-dialog" aria-labelledby="result-title">
+    <div class="result-emblem" aria-hidden="true">♜</div>
+    <p class="dialog-kicker" id="result-kicker">おめでとうございます</p>
+    <h2 id="result-title">クリア！</h2>
+    <p class="result-description" id="result-description">見事なプレイでした。</p>
+    <div class="result-stats">
+      <div><span>得点</span><strong id="final-score">0</strong></div>
+      <div><span>時間</span><strong id="final-time">00:00</strong></div>
+      <div><span>手数</span><strong id="final-moves">0</strong></div>
+    </div>
+    <p class="result-record">最高得点 <strong id="result-best-score">—</strong><span> ／ </span>最速タイム <strong id="result-best-time">—</strong></p>
+    <button class="dialog-button" id="result-new-game-button" type="button">新しいゲーム</button>
+  </dialog>
+</body>
+</html>
