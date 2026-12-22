@@ -2,14 +2,43 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   const API_BASE = "https://deckofcardsapi.com/api/deck";
-  const RECYCLE_LIMIT = 2;
+  const DIFFICULTIES = {
+    easy: {
+      stockPairCount: 3,
+      recycles: 1,
+      allowUndo: true,
+      allowHints: true,
+      description: "クリアには山札から6枚を使います。"
+    },
+    normal: {
+      stockPairCount: 6,
+      recycles: 0,
+      allowUndo: true,
+      allowHints: true,
+      description: "クリアには山札から12枚を使います。"
+    },
+    hard: {
+      stockPairCount: 12,
+      recycles: 0,
+      allowUndo: true,
+      allowHints: true,
+      description: "山札24枚すべてを使う解法です。リサイクルできません。"
+    },
+    expert: {
+      stockPairCount: 12,
+      recycles: 0,
+      allowUndo: false,
+      allowHints: false,
+      description: "山札24枚すべてを使う解法です。ヒント・やり直しは使えません。"
+    }
+  };
   const HISTORY_LIMIT = 100;
   const STORAGE_KEY = "emeraldPyramidBestRecord";
-  const SUIT_SYMBOLS = {
-    S: "♠",
-    H: "♥",
-    D: "♦",
-    C: "♣"
+  const SUIT_PATHS = {
+    S: "M12 2C10 6 3.5 9.5 3.5 14.5a5 5 0 0 0 8.5 3.5 5 5 0 0 1-3 4h6a5 5 0 0 1-3-4 5 5 0 0 0 8.5-3.5C20.5 9.5 14 6 12 2Z",
+    H: "M12 21S3 15.5 3 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 2.5C21 15.5 12 21 12 21Z",
+    D: "m12 2 9 10-9 10-9-10z",
+    C: "M12 2a4 4 0 0 0-4 4c0 1 .4 2 .9 2.8A4.5 4.5 0 1 0 12 17a4.5 4.5 0 1 0 3.1-8.2A4 4 0 0 0 12 2Zm-1 15h2l2 5H9z"
   };
   const SUIT_NAMES = {
     S: "スペード",
@@ -24,12 +53,15 @@ document.addEventListener("DOMContentLoaded", () => {
     score: document.querySelector("#score-value"),
     cardsLeft: document.querySelector("#cards-left-value"),
     timer: document.querySelector("#timer-value"),
-    moves: document.querySelector("#moves-value"),
+    bottomActions: document.querySelector("#bottom-actions"),
+    actionPanelToggle: document.querySelector("#action-panel-toggle"),
     recycle: document.querySelector("#recycle-button"),
     recycleCount: document.querySelector("#recycle-count"),
     undo: document.querySelector("#undo-button"),
     hint: document.querySelector("#hint-button"),
     newGame: document.querySelector("#new-game-button"),
+    difficulty: document.querySelector("#difficulty-select"),
+    difficultyDescription: document.querySelector("#difficulty-description"),
     loading: document.querySelector("#loading-screen"),
     status: document.querySelector("#game-status"),
     rulesDialog: document.querySelector("#rules-dialog"),
@@ -96,9 +128,22 @@ document.addEventListener("DOMContentLoaded", () => {
     isLoading = loading;
     ui.loading.hidden = !loading;
     ui.newGame.disabled = loading;
-    ui.hint.disabled = loading;
-    ui.undo.disabled = loading || history.length === 0;
+    ui.difficulty.disabled = loading;
+    ui.hint.disabled = loading || !state.difficulty.allowHints;
+    ui.undo.disabled = loading || !state.difficulty.allowUndo || history.length === 0;
     ui.recycle.disabled = loading || !canRecycle();
+  }
+
+  function setActionPanelOpen(open) {
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const expanded = isMobile && open;
+    ui.bottomActions.classList.toggle("is-open", expanded);
+    ui.bottomActions.setAttribute("aria-hidden", String(isMobile && !expanded));
+    ui.actionPanelToggle.setAttribute("aria-expanded", String(expanded));
+    ui.actionPanelToggle.setAttribute(
+      "aria-label",
+      expanded ? "ゲーム中の操作を隠す" : "ゲーム中の操作を表示"
+    );
   }
 
   function parseCard(apiCard, index) {
@@ -124,7 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ? apiCard.image
       : "";
 
-    if (!SUIT_SYMBOLS[suitCode] || rank < 1 || rank > 13) {
+    if (!SUIT_PATHS[suitCode] || rank < 1 || rank > 13) {
       throw new Error(`不正なカードデータです: ${code || index}`);
     }
 
@@ -134,7 +179,6 @@ document.addEventListener("DOMContentLoaded", () => {
       rank,
       rankLabel,
       suitCode,
-      suit: SUIT_SYMBOLS[suitCode],
       image: safeImage
     };
   }
@@ -200,7 +244,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
     const deck = [];
 
-    Object.keys(SUIT_SYMBOLS).forEach((suitCode) => {
+    Object.keys(SUIT_PATHS).forEach((suitCode) => {
       rankInfo.forEach((rank) => {
         const code = `${rank.code}${suitCode}`;
         deck.push({
@@ -209,7 +253,6 @@ document.addEventListener("DOMContentLoaded", () => {
           rank: rank.value,
           rankLabel: rank.label,
           suitCode,
-          suit: SUIT_SYMBOLS[suitCode],
           image: ""
         });
       });
@@ -218,7 +261,93 @@ document.addEventListener("DOMContentLoaded", () => {
     return shuffle(deck);
   }
 
-  function createGame(deck) {
+  function arrangeSolvableDeck(deck, difficulty) {
+    const cardsByRank = new Map();
+    for (let rank = 1; rank <= 13; rank += 1) {
+      cardsByRank.set(rank, []);
+    }
+    deck.forEach((card) => cardsByRank.get(card.rank).push(card));
+
+    if (deck.length !== 52 || Array.from(cardsByRank.values()).some((cards) => cards.length !== 4)) {
+      throw new Error("クリア可能な配札を作成するには、各ランク4枚の52枚デッキが必要です。");
+    }
+
+    const complementaryPairs = [];
+    for (let rank = 1; rank <= 6; rank += 1) {
+      complementaryPairs.push([rank, 13 - rank], [rank, 13 - rank]);
+    }
+    const pairOrder = shuffle(complementaryPairs);
+    const pyramidRows = Array.from({ length: 7 }, () => []);
+    const pyramidCardIds = new Set();
+    const pairSlots = [];
+    let pairIndex = 0;
+
+    for (let row = 6; row >= 0; row -= 1) {
+      const rowCards = Array(row + 1);
+      let column = 0;
+      while (column + 1 < rowCards.length) {
+        const [firstRank, secondRank] = pairOrder[pairIndex];
+        const firstCard = cardsByRank.get(firstRank).pop();
+        const secondCard = cardsByRank.get(secondRank).pop();
+        rowCards[column] = firstCard;
+        rowCards[column + 1] = secondCard;
+        pyramidCardIds.add(firstCard.id);
+        pyramidCardIds.add(secondCard.id);
+        pairSlots.push({ row, column, firstRank, secondRank });
+        pairIndex += 1;
+        column += 2;
+      }
+
+      if (column < rowCards.length) {
+        const king = cardsByRank.get(13).pop();
+        rowCards[column] = king;
+        pyramidCardIds.add(king.id);
+      }
+      pyramidRows[row] = rowCards;
+    }
+
+    const stock = deck.filter((card) => !pyramidCardIds.has(card.id));
+    const forcedSlots = pairSlots.slice(0, difficulty.stockPairCount);
+    if (forcedSlots.length !== difficulty.stockPairCount) {
+      throw new Error("難易度に必要なカードの組み合わせを作成できませんでした。");
+    }
+
+    const replacementRanks = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
+      .slice(0, difficulty.stockPairCount);
+    const forcedPairs = forcedSlots.map((slot, index) => {
+      const replacementRank = replacementRanks[index];
+      const replacementIndex = stock.findIndex((card) => card.rank === replacementRank);
+      if (replacementIndex === -1) {
+        throw new Error("難易度に必要な山札カードが見つかりませんでした。");
+      }
+
+      const replacementCard = stock.splice(replacementIndex, 1)[0];
+      const originalCard = pyramidRows[slot.row][slot.column + 1];
+      pyramidRows[slot.row][slot.column + 1] = replacementCard;
+      stock.push(originalCard);
+      return { originalCard, replacementCard };
+    });
+
+    const stockDrawOrder = [];
+    const reservedStockIds = new Set(forcedPairs.map((pair) => pair.originalCard.id));
+    forcedPairs.forEach(({ originalCard, replacementCard }) => {
+      stockDrawOrder.push(originalCard);
+      const complementRank = 13 - replacementCard.rank;
+      const matchingCard = stock.find((card) =>
+        card.rank === complementRank && !reservedStockIds.has(card.id)
+      );
+      if (!matchingCard) {
+        throw new Error("クリア手順に必要な山札カードが見つかりませんでした。");
+      }
+      reservedStockIds.add(matchingCard.id);
+      stockDrawOrder.push(matchingCard);
+    });
+
+    const remainingStock = stock.filter((card) => !reservedStockIds.has(card.id));
+    return pyramidRows.flat().concat(remainingStock, stockDrawOrder.reverse());
+  }
+
+  function createGame(deck, difficulty) {
     const pyramid = [];
     for (let row = 0; row < 7; row += 1) {
       for (let column = 0; column <= row; column += 1) {
@@ -235,8 +364,8 @@ document.addEventListener("DOMContentLoaded", () => {
       stock: deck.slice(28),
       waste: [],
       score: 0,
-      moves: 0,
-      recyclesLeft: RECYCLE_LIMIT
+      recyclesLeft: difficulty.recycles,
+      difficulty
     };
   }
 
@@ -246,19 +375,20 @@ document.addEventListener("DOMContentLoaded", () => {
       stock: state.stock.slice(),
       waste: state.waste.slice(),
       score: state.score,
-      moves: state.moves,
-      recyclesLeft: state.recyclesLeft
+      recyclesLeft: state.recyclesLeft,
+      difficulty: state.difficulty
     };
   }
 
   function saveHistory() {
+    if (!state.difficulty.allowUndo) return;
     history.push(snapshotState());
     if (history.length > HISTORY_LIMIT) history.shift();
-    ui.undo.disabled = false;
+    ui.undo.disabled = !state.difficulty.allowUndo;
   }
 
   function restorePreviousMove() {
-    if (isLoading || isAnimating || history.length === 0) return;
+    if (isLoading || isAnimating || !state.difficulty.allowUndo || history.length === 0) return;
     state = history.pop();
     clearHint();
     renderBoard();
@@ -291,6 +421,17 @@ document.addEventListener("DOMContentLoaded", () => {
     return state.pyramid.filter(isExposed);
   }
 
+  function createSuitIcon(suitCode, classNames) {
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    classNames.split(" ").forEach((className) => icon.classList.add(className));
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", SUIT_PATHS[suitCode]);
+    icon.append(path);
+    return icon;
+  }
+
   function createCardButton(card, zone, covered = false) {
     const button = document.createElement("button");
     button.type = "button";
@@ -312,23 +453,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const topRank = document.createElement("span");
     topRank.className = "card-rank";
     topRank.textContent = card.rankLabel;
-    const topSuit = document.createElement("span");
-    topSuit.className = "card-suit-small";
-    topSuit.textContent = card.suit;
+    const topSuit = createSuitIcon(card.suitCode, `card-suit-small ${colorClass}`);
     topCorner.append(topRank, topSuit);
 
-    const centerSuit = document.createElement("span");
-    centerSuit.className = `card-center-suit ${colorClass}`;
-    centerSuit.textContent = card.suit;
+    const centerSuit = createSuitIcon(card.suitCode, `card-center-suit ${colorClass}`);
 
     const bottomCorner = document.createElement("span");
     bottomCorner.className = `card-corner card-corner-bottom ${colorClass}`;
     const bottomRank = document.createElement("span");
     bottomRank.className = "card-rank";
     bottomRank.textContent = card.rankLabel;
-    const bottomSuit = document.createElement("span");
-    bottomSuit.className = "card-suit-small";
-    bottomSuit.textContent = card.suit;
+    const bottomSuit = createSuitIcon(card.suitCode, `card-suit-small ${colorClass}`);
     bottomCorner.append(bottomRank, bottomSuit);
     button.append(topCorner, centerSuit, bottomCorner);
 
@@ -355,10 +490,13 @@ document.addEventListener("DOMContentLoaded", () => {
     button.className = "playing-card card-back";
     button.dataset.action = "draw";
     button.setAttribute("aria-label", `山札をめくる。残り${state.stock.length}枚`);
-    const mark = document.createElement("span");
-    mark.className = "card-back-mark";
+    const mark = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    mark.classList.add("card-back-mark");
+    mark.setAttribute("viewBox", "0 0 24 24");
     mark.setAttribute("aria-hidden", "true");
-    mark.textContent = "♢";
+    const diamond = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    diamond.setAttribute("d", "m12 3 8 9-8 9-8-9z");
+    mark.append(diamond);
     button.append(mark);
     return button;
   }
@@ -427,7 +565,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     ui.recycle.disabled = isLoading || !canRecycle();
     ui.recycleCount.textContent = `残り${state.recyclesLeft}回`;
-    ui.undo.disabled = isLoading || history.length === 0;
+    ui.undo.disabled = isLoading || !state.difficulty.allowUndo || history.length === 0;
   }
 
   function updateStats() {
@@ -436,11 +574,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const cardsLeft = remainingPyramid + state.waste.length + state.stock.length;
     ui.score.textContent = String(state.score);
     ui.cardsLeft.textContent = String(cardsLeft);
-    ui.moves.textContent = String(state.moves);
     ui.timer.textContent = formatTime(getElapsedSeconds());
     ui.bestScore.textContent = bestRecord.score > 0 ? String(bestRecord.score) : "—";
     ui.recycleCount.textContent = `残り${state.recyclesLeft}回`;
-    ui.undo.disabled = isLoading || history.length === 0;
+    ui.undo.disabled = isLoading || !state.difficulty.allowUndo || history.length === 0;
+    ui.hint.disabled = isLoading || !state.difficulty.allowHints;
     ui.recycle.disabled = isLoading || !canRecycle();
   }
 
@@ -495,7 +633,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function showHint() {
-    if (isLoading || isAnimating) return;
+    if (isLoading || isAnimating || !state.difficulty.allowHints) return;
     clearHint();
     const moves = getMovesAvailable();
     if (moves.length === 0) {
@@ -537,7 +675,6 @@ document.addEventListener("DOMContentLoaded", () => {
     saveHistory();
     clearHint();
     state.selected = null;
-    state.moves += 1;
     state.score += targets.length === 1 ? 50 : 100;
     isAnimating = true;
     const targetIds = new Set(targets.map((target) => target.card.id));
@@ -599,7 +736,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (isLoading || isAnimating || state.stock.length === 0) return;
     saveHistory();
     state.selected = null;
-    state.moves += 1;
     state.waste.push(state.stock.pop());
     renderBoard();
     const arrivingCard = ui.waste.lastElementChild;
@@ -614,7 +750,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (isLoading || isAnimating || !canRecycle()) return;
     saveHistory();
     state.selected = null;
-    state.moves += 1;
     state.stock = shuffle(state.waste);
     state.waste = [];
     state.recyclesLeft -= 1;
@@ -664,7 +799,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelector("#final-score").textContent = String(state.score);
     document.querySelector("#final-time").textContent = formatTime(elapsed);
-    document.querySelector("#final-moves").textContent = String(state.moves);
     document.querySelector("#result-best-score").textContent = bestRecord.score > 0 ? String(bestRecord.score) : "—";
     document.querySelector("#result-best-time").textContent = bestRecord.time > 0 ? formatTime(bestRecord.time) : "—";
     updateStats();
@@ -678,7 +812,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (ui.resultDialog.open) ui.resultDialog.close();
     ui.celebration.hidden = true;
     history = [];
-    state = createGame(createLocalDeck());
+    const difficulty = DIFFICULTIES[ui.difficulty.value];
+    state = createGame(arrangeSolvableDeck(createLocalDeck(), difficulty), difficulty);
     state.selected = null;
     startedAt = 0;
     isAnimating = false;
@@ -689,10 +824,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
       const apiDeck = await fetchApiDeck();
-      state = createGame(apiDeck);
+      state = createGame(arrangeSolvableDeck(apiDeck, difficulty), difficulty);
       showStatus("新しいゲームを開始します。");
     } catch (error) {
-      state = createGame(createLocalDeck());
+      state = createGame(arrangeSolvableDeck(createLocalDeck(), difficulty), difficulty);
       showStatus("通信できないため、手元の52枚でゲームを開始します。", 5000);
       console.warn("Deck of Cards APIを利用できません。ローカルデッキに切り替えます。", error);
     }
@@ -724,6 +859,22 @@ document.addEventListener("DOMContentLoaded", () => {
   ui.undo.addEventListener("click", restorePreviousMove);
   ui.hint.addEventListener("click", showHint);
   ui.newGame.addEventListener("click", startNewGame);
+  ui.actionPanelToggle.addEventListener("click", () => {
+    setActionPanelOpen(!ui.bottomActions.classList.contains("is-open"));
+  });
+  ui.bottomActions.addEventListener("click", (event) => {
+    if (event.target.closest(".bottom-action-button")) setActionPanelOpen(false);
+  });
+  window.addEventListener("resize", () => setActionPanelOpen(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && ui.bottomActions.classList.contains("is-open")) {
+      setActionPanelOpen(false);
+    }
+  });
+  ui.difficulty.addEventListener("change", () => {
+    ui.difficultyDescription.textContent = DIFFICULTIES[ui.difficulty.value].description;
+    startNewGame();
+  });
   ui.recycle.addEventListener("click", recycleWaste);
   document.querySelector("#rules-button").addEventListener("click", () => ui.rulesDialog.showModal());
   document.querySelectorAll("[data-close-dialog]").forEach((button) => {
@@ -736,5 +887,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   bestRecord = readBestRecord();
   ui.bestScore.textContent = bestRecord.score > 0 ? String(bestRecord.score) : "—";
+  setActionPanelOpen(false);
   startNewGame();
 });

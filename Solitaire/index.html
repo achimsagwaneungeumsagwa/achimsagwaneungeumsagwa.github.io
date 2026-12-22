@@ -16,10 +16,12 @@
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="ピラミッドソリティアのトップ">
-        <span class="brand-ornament" aria-hidden="true">♜</span>
+        <svg class="brand-ornament" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M12 39h24M16 35h16V23l4-5V10h-5v7h-5v-7h-5v7h-5v-7h-5v8l4 5v12" />
+        </svg>
         <span class="brand-copy">
           <span class="brand-title">ピラミッド</span>
-          <span class="brand-subtitle">エメラルド・ラウンジ</span>
+          <span class="brand-subtitle">エメラルド<br>ラウンジ</span>
         </span>
       </a>
 
@@ -44,10 +46,14 @@
 
       <nav class="game-actions" aria-label="ゲーム操作">
         <button class="control-button control-button-primary" id="new-game-button" type="button">
-          <span class="button-icon" aria-hidden="true">＋</span>新しいゲーム
+          <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>新しいゲーム
         </button>
         <button class="control-button rules-button" id="rules-button" type="button">
-          <span class="button-icon" aria-hidden="true">☷</span>ルール
+          <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3zM8 8h7M8 12h7M8 16h5M5 16.5a3 3 0 0 0 3 3" />
+          </svg>ルール
         </button>
       </nav>
     </header>
@@ -56,6 +62,16 @@
       <div class="table-heading">
         <h1>ピラミッドソリティア</h1>
         <p class="table-intro">合計13になるカードを見つけて、ピラミッドを崩していきましょう。</p>
+        <div class="difficulty-picker">
+          <label for="difficulty-select">難易度</label>
+          <select id="difficulty-select" aria-describedby="difficulty-description">
+            <option value="easy">イージー</option>
+            <option value="normal">ノーマル</option>
+            <option value="hard">ハード</option>
+            <option value="expert">エキスパート</option>
+          </select>
+          <span id="difficulty-description">山札から6枚を使う解法です。</span>
+        </div>
       </div>
 
       <div class="game-status" id="game-status" role="status" aria-live="polite"></div>
@@ -79,62 +95,107 @@
               <div id="waste-pile" class="pile-slot"></div>
             </div>
           </div>
-          <p class="move-count">手数 <strong id="moves-value">0</strong></p>
         </div>
       </section>
 
     </main>
 
-    <nav class="bottom-actions" aria-label="ゲーム中の操作">
+    <nav class="bottom-actions button-actions" id="bottom-actions" aria-label="ゲーム中の操作">
       <button class="bottom-action-button" id="undo-button" type="button" disabled>
-        <span class="action-icon" aria-hidden="true">↶</span>
+        <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 14 4 9l5-5M4 9h9a6 6 0 0 1 6 6v5" />
+        </svg>
         <span>1手戻す</span>
       </button>
       <button class="bottom-action-button recycle-action" id="recycle-button" type="button" disabled>
-        <span class="action-icon" aria-hidden="true">⟳</span>
+        <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 11.6-2L20 9M4 15l2.8 2a7 7 0 0 0 11.6-2" />
+        </svg>
         <span class="action-copy"><span>捨て札を戻す</span><span class="recycle-count" id="recycle-count">残り2回</span></span>
       </button>
       <button class="bottom-action-button" id="hint-button" type="button">
-        <span class="action-icon" aria-hidden="true">✧</span>
+        <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" />
+        </svg>
         <span>ヒント</span>
       </button>
     </nav>
+    <button class="action-panel-toggle" id="action-panel-toggle" type="button" aria-controls="bottom-actions" aria-expanded="false" aria-label="ゲーム中の操作を表示">
+      <svg class="action-panel-chevron" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m5 15 7-7 7 7" />
+      </svg>
+    </button>
 
   </div>
 
   <div class="celebration" id="celebration" aria-hidden="true" hidden>
-    <span>✦</span><span>✧</span><span>◆</span><span>✦</span><span>✧</span><span>◆</span>
-    <span>✦</span><span>✧</span><span>◆</span><span>✦</span><span>✧</span><span>◆</span>
-    <span>✦</span><span>✧</span><span>◆</span><span>✦</span><span>✧</span><span>◆</span>
-    <span>✦</span><span>✧</span><span>◆</span><span>✦</span><span>✧</span><span>◆</span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 2.5 2.8 6.7 7.2.8-5.3 4.8 1.5 7.2-6.2-3.7-6.2 3.7 1.5-7.2L2 10l7.2-.8z" /></svg></span>
   </div>
 
   <dialog class="game-dialog rules-dialog" id="rules-dialog" aria-labelledby="rules-title">
     <form method="dialog">
-      <button class="dialog-close" aria-label="ルールを閉じる">×</button>
+      <button class="dialog-close" aria-label="ルールを閉じる">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
     </form>
     <p class="dialog-kicker">遊び方</p>
     <h2 id="rules-title">遊び方</h2>
     <p class="dialog-lead">ピラミッドのカードをすべて取り除けばクリアです。</p>
     <ol class="rules-list">
-      <li><span>1</span><p><strong>合計13のペアを消す</strong><br>上にカードが重なっていないピラミッドのカードと、捨て札の一番上のカードを使えます。</p></li>
-      <li><span>2</span><p><strong>Kは1枚で消せる</strong><br>キング（K）は13なので、選ぶだけで取り除けます。</p></li>
-      <li><span>3</span><p><strong>山札をめくる</strong><br>使えるカードがないときは山札を選びます。空になったら捨て札を最大2回戻せます。</p></li>
-      <li><span>4</span><p><strong>操作を戻す・ヒントを見る</strong><br>「1手戻す」で直前の操作を戻し、「ヒント」で今消せるカードを確認できます。</p></li>
+      <li>
+        <div class="rules-heading"><span>1</span><strong>合計13のペアを消す</strong></div>
+        <p>上にカードが重なっていないピラミッドのカードと、捨て札の一番上のカードを使えます。</p>
+      </li>
+      <li>
+        <div class="rules-heading"><span>2</span><strong>Kは1枚で消せる</strong></div>
+        <p>キング（K）は13なので、選ぶだけで取り除けます。</p>
+      </li>
+      <li>
+        <div class="rules-heading"><span>3</span><strong>山札をめくる</strong></div>
+        <p>使えるカードがないときは山札を選びます。捨て札を戻せる回数は難易度によって異なります。</p>
+      </li>
+      <li>
+        <div class="rules-heading"><span>4</span><strong>操作を戻す・ヒントを見る</strong></div>
+        <p>イージーからハードでは「1手戻す」と「ヒント」が使えます。エキスパートでは使えません。</p>
+      </li>
     </ol>
-    <p class="rules-values">エース=1　2〜10=その数字　ジャック=11　クイーン=12　キング=13</p>
+    <p class="rules-values">エース=1　2〜10=その数字　ジャック=11<br class="rules-values-break">　クイーン=12　キング=13</p>
     <button class="dialog-button" type="button" data-close-dialog="rules-dialog">ゲームに戻る</button>
   </dialog>
 
   <dialog class="game-dialog result-dialog" id="result-dialog" aria-labelledby="result-title">
-    <div class="result-emblem" aria-hidden="true">♜</div>
+    <div class="result-emblem" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><path d="M12 39h24M16 35h16V23l4-5V10h-5v7h-5v-7h-5v7h-5v-7h-5v8l4 5v12" /></svg>
+    </div>
     <p class="dialog-kicker" id="result-kicker">おめでとうございます</p>
     <h2 id="result-title">クリア！</h2>
     <p class="result-description" id="result-description">見事なプレイでした。</p>
     <div class="result-stats">
       <div><span>得点</span><strong id="final-score">0</strong></div>
       <div><span>時間</span><strong id="final-time">00:00</strong></div>
-      <div><span>手数</span><strong id="final-moves">0</strong></div>
     </div>
     <p class="result-record">最高得点 <strong id="result-best-score">—</strong><span> ／ </span>最速タイム <strong id="result-best-time">—</strong></p>
     <button class="dialog-button" id="result-new-game-button" type="button">新しいゲーム</button>
